@@ -6,6 +6,9 @@ Standalone Java 21 + Spring Boot backend for an e-commerce order and inventory w
 
 E-commerce: dynamic product lookup, inventory reservation, order pricing, payment authorization, and fulfillment scheduling.
 
+## Github link
+https://github.com/rahmankarimov/Commerce-Patterns-Service
+
 ## Tech Stack
 
 - Java 21
