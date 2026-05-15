@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: commerce-patterns-service
+  threads:
+    virtual:
+      enabled: true
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      timeout: 1s
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,circuitbreakers
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      fulfillmentGateway:
+        sliding-window-type: count_based
+        sliding-window-size: 5
+        minimum-number-of-calls: 3
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 2
+
+commerce:
+  cache:
+    product-ttl: 5m
+  fulfillment:
+    failure-rate: 0.25
